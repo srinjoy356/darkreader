@@ -29,7 +29,7 @@ export function MobileLinks({expanded, onLinkClick, onClose}: MobileLinksProps) 
                         <PhoneIcon />
                     </i>
                 </span>
-                <span class="news__close" role="button" onclick={onClose}>✕</span>
+                <span class="news__close" role="button" tabIndex={0} onclick={onClose}>✕</span>
             </div>
             <div class="news__list">
                 <div class="news__mobile">
