@@ -208,7 +208,7 @@ export function iterateShadowHosts(root: Node | null, iterator: (host: Element) 
     }
 }
 
-export const isDOMReady: () => boolean = () => {
+export let isDOMReady: () => boolean = () => {
     return document.readyState === 'complete' || document.readyState === 'interactive';
 };
 
