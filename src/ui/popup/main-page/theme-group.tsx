@@ -47,7 +47,7 @@ export default function ThemeGroup(props: ViewProps & {onThemeNavClick: () => vo
                     See all options
                 </Button>
             </div>
-            <label class="theme-group__description">
+            <label class="theme-group__description" for="theme-brightness">
                 Configure theme
             </label>
         </div>
