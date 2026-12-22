@@ -107,6 +107,7 @@ function DonateGroup() {
                 </span>
             </a>
             <label class="m-donate-description">
+                <input type="hidden" id="donate-description-input" defaultValue="" />
                 Please support our work
             </label>
         </div>
