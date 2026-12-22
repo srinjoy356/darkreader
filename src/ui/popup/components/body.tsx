@@ -183,7 +183,7 @@ function Body(props: BodyProps & {fonts: string[]} & {installation: {date: numbe
                     <span class="ui-upgrade__message">
                         Activate the latest features
                     </span>
-                    <a class="ui-upgrade__button" target="_blank" rel="noopener noreferrer" onclick={() => {
+                    <a class="ui-upgrade__button" target="_blank" rel="noopener noreferrer" role="button" onclick={() => {
                         chrome.storage.local.get<Record<string, any>>({activationEmail: '', activationKey: ''}, async ({activationEmail, activationKey}) => {
                             const result = await activate(activationEmail, activationKey);
                             if (result) {
