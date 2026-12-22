@@ -60,7 +60,7 @@ function Group(props: CollapsibleGroupProps, content: Malevic.Child) {
             <div class="collapsible-panel__group__content">
                 {content}
             </div>
-            <span role="button" class="collapsible-panel__group__expand-button" onclick={props.onExpand}>
+            <span role="button" tabIndex={0} class="collapsible-panel__group__expand-button" onclick={props.onExpand}>
                 {props.label}
             </span>
         </div>
