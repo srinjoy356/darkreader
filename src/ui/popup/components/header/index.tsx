@@ -96,7 +96,7 @@ function Header(props: HeaderProps) {
                     data={data}
                     actions={actions}
                 />
-                <span
+                <span role="button" tabIndex={0}
                     class={{
                         'header__more-settings-button': true,
                         'header__more-settings-button--off': !isSiteEnabled,
