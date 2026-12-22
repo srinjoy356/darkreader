@@ -42,7 +42,7 @@ function PresetItem(props: ViewProps & {preset: ThemePreset}) {
     return (
         <span class="theme-preset-picker__preset">
             <span class="theme-preset-picker__preset__name">{props.preset.name}</span>
-            <span class="theme-preset-picker__preset__remove-button" onclick={onRemoveClick}></span>
+            <button class="theme-preset-picker__preset__remove-button" onClick={onRemoveClick} aria-label="Remove preset"></button>
             {confirmation}
         </span>
     );
