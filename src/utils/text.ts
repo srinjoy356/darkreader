@@ -110,7 +110,8 @@ export function getOpenCloseRange(
     const {length} = input;
     let depth = 0;
     let firstOpenIndex = -1;
-    for (let i = searchStartIndex; i < length; i++) {
+    let i = searchStartIndex;
+    while (i < length) {
         if (depth === 0) {
             const openIndex = indexOf(openToken, i);
             if (openIndex < 0) {
@@ -136,6 +137,7 @@ export function getOpenCloseRange(
                 i = openIndex;
             }
         }
+        i++;
     }
     return null;
 }
