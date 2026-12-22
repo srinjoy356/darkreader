@@ -91,7 +91,7 @@ export default function NewsSection(props: ViewProps) {
                     <div class="news-section__title">
                         What's New
                     </div>
-                    <span role="button" class="news-section__close" onclick={toggleNews}>✕</span>
+                    <span role="button" tabIndex={0} class="news-section__close" onclick={toggleNews}>✕</span>
                 </div>
                 {latest ? <NewsLink news={latest} onClick={markLatestAsRead} /> : null}
             </div>
