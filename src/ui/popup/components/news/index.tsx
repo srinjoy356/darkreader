@@ -19,7 +19,7 @@ export function NewsGroup({news, expanded, onNewsOpen, onClose}: NewsProps) {
         <div class={{'news': true, 'news--expanded': expanded}}>
             <div class="news__header">
                 <span class="news__header__text">{getLocalMessage('news')}</span>
-                <span class="news__close" role="button" onclick={onClose}>✕</span>
+                <span class="news__close" role="button" tabIndex={0} onclick={onClose}>✕</span>
             </div>
             <div class="news__list">
                 {news.slice(0, NEWS_COUNT).map((event) => {
