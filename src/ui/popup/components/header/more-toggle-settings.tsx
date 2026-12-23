@@ -87,7 +87,7 @@ export default function MoreToggleSettings({data, actions, isExpanded, onClose}:
         >
             <div class="header__more-settings__top">
                 <span class="header__more-settings__top__text">{getLocalMessage('automation')}</span>
-                <span class="header__more-settings__top__close" role="button" onclick={onClose}>✕</span>
+                <button class="header__more-settings__top__close" onclick={onClose}>✕</button>
             </div>
             <div class="header__more-settings__content">
                 <div class="header__more-settings__line">
