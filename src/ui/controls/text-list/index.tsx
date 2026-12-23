@@ -86,7 +86,7 @@ export default function TextList(props: TextListProps) {
                 />
             )}
             items={props.values
-                .map(createTextBox)
+                .map((text, index) => createTextBox(text, index))
                 .concat(createTextBox('', props.values.length))}
             scrollToIndex={shouldFocus ? props.values.length : -1}
         />
