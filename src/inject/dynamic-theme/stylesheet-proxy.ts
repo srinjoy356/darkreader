@@ -82,11 +82,11 @@ export function injectProxy(enableStyleSheetsProxy: boolean, enableCustomElement
 
     function reportSheetChangeAsync(sheet: CSSStyleSheet, promise: Promise<any>) {
         const {ownerNode} = sheet;
-        if (ownerNode && !isDRSheet(sheet) && promise && promise instanceof Promise) {
+        if (ownerNode && !isDRSheet(sheet) && promise) {
             promise.then(() => ownerNode.dispatchEvent(updateSheetEvent));
         }
         if (adoptedSheetOwners.has(sheet)) {
-            if (promise && promise instanceof Promise) {
+            if (promise) {
                 promise.then(() => onAdoptedSheetChange(sheet));
             }
         }
