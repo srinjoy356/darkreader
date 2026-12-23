@@ -30,7 +30,7 @@ export default function MoreSiteSettings({data, actions, isExpanded, onClose}: M
         >
             <div class="header__more-settings__top">
                 <span class="header__more-settings__top__text">{getLocalMessage('site_toggle')}</span>
-                <span class="header__more-settings__top__close" role="button" onclick={onClose}>✕</span>
+                <button class="header__more-settings__top__close" onclick={onClose}>✕</button>
             </div>
             <div class="header__more-settings__content">
                 <div
