@@ -31,7 +31,7 @@ export default class Connector implements ExtensionActions {
     private async firefoxSendRequestWithResponse<T>(type: MessageTypeUItoBG, data?: {type: DevFixType; text: string}): Promise<T> {
         return new Promise<T>((resolve, reject) => {
             const dataPort = chrome.runtime.connect({name: type});
-            dataPort.onDisconnect.addListener(() => reject());
+            dataPort.onDisconnect.addListener(() => reject(new Error()));
             dataPort.onMessage.addListener(({data, error}) => {
                 if (error) {
                     reject(error);
