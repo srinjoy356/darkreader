@@ -21,7 +21,7 @@ export type CSSVariableModifier = (theme: Theme) => {
     };
 };
 
-const VAR_TYPE_BG_COLOR = 1 << 0;
+const VAR_TYPE_BG_COLOR = 1;
 const VAR_TYPE_TEXT_COLOR = 1 << 1;
 const VAR_TYPE_BORDER_COLOR = 1 << 2;
 const VAR_TYPE_BG_IMG = 1 << 3;
