@@ -203,6 +203,8 @@ export default function Slider(props: SliderProps) {
 
     return (
         <span
+            role="slider"
+            tabIndex={0}
             class={{'slider': true, 'slider--active': store.isActive}}
             oncreate={onRootCreate}
             onmousedown={onPointerDown}
