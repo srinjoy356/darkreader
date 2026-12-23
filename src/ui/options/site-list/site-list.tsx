@@ -85,6 +85,7 @@ export function SiteList(props: SiteListProps): Malevic.Child {
                 {text ? <span
                     class="site-list__item__remove"
                     role="button"
+                    tabIndex={0}
                     onclick={removeValue}
                 /> : null}
             </div>
