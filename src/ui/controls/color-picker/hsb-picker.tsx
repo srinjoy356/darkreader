@@ -203,7 +203,7 @@ export default function HSBPicker(props: HSBPickerProps) {
     return (
         <span class="hsb-picker">
             <span
-                class="hsb-picker__sb-container"
+                class="hsb-picker__sb-container" role="button" tabIndex={0}
                 onmousedown={onSBPointerDown}
                 onupdate={(el) => {
                     if (store.sbTouchStartHandler) {
@@ -217,7 +217,7 @@ export default function HSBPicker(props: HSBPickerProps) {
                 <span class="hsb-picker__sb-cursor" style={sbCursorStyle}></span>
             </span>
             <span
-                class="hsb-picker__hue-container"
+                class="hsb-picker__hue-container" role="button" tabIndex={0}
                 onmousedown={onHuePointerDown}
                 onupdate={(el) => {
                     if (store.hueTouchStartHandler) {
