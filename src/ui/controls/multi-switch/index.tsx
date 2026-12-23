@@ -23,7 +23,15 @@ export default function MultiSwitch(props: MultiSwitchProps, ...children: Malevi
                         'multi-switch__option': true,
                         'multi-switch__option--selected': option === props.value,
                     }}
-                    onclick={() => option !== props.value && props.onChange(option)}
+                    onClick={() => option !== props.value && props.onChange(option)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                        if (e.key === ' ' || e.key === 'Enter') {
+                            e.preventDefault();
+                            option !== props.value && props.onChange(option);
+                        }
+                    }}
                 >
                     {option}
                 </span>
