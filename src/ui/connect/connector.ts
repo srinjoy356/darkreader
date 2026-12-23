@@ -136,7 +136,7 @@ export default class Connector implements ExtensionActions {
         chrome.runtime.sendMessage<MessageUItoBG>({type: MessageTypeUItoBG.RESET_ACTIVATION});
     }
 
-    async hideHighlights(ids: string[]): Promise<void> {
+    hideHighlights(ids: string[]): void {
         chrome.runtime.sendMessage<MessageUItoBG>({type: MessageTypeUItoBG.HIDE_HIGHLIGHTS, data: ids});
     }
 
