@@ -139,6 +139,8 @@ function Select(props: SelectProps) {
             <VirtualScroll
                 root={<span
                     class={{
+                        role: 'button',
+                        tabIndex: 0,
                         'select__list': true,
                         'select__list--expanded': state.isExpanded,
                         'select__list--short': Object.keys(props.options).length <= 7,
