@@ -119,6 +119,7 @@ function ColorPicker(props: ColorPickerProps) {
     const resetButton = props.canReset ? (
         <span
             role="button"
+            tabIndex={0}
             class="color-picker__reset"
             onclick={() => {
                 props.onReset();
