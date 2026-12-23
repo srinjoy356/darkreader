@@ -64,6 +64,16 @@ export default function Track(props: TrackProps) {
                 'track--clickable': Boolean(props.onChange),
             }}
             onmousedown={isClickable ? onMouseDown : undefined}
+            role="button"
+            tabIndex={isClickable ? 0 : -1}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === 'Space') {
+                    e.preventDefault();
+                    if (isClickable) {
+                        onMouseDown(e);
+                    }
+                }
+            }}
         >
             <span class="track__value" style={valueStyle}></span>
             <label class="track__label">
