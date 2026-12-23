@@ -31,7 +31,7 @@ export function getTextPositionMessage(text: string, index: number): string {
 
 export function getTextDiffIndex(a: string, b: string): number {
     const short = Math.min(a.length, b.length);
-    for (let i = 0; i < short; i++) {
+    for (let i = 0; i < short; ++i) {
         if (a[i] !== b[i]) {
             return i;
         }
