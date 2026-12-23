@@ -65,6 +65,8 @@ export default function DropDown<T>(props: DropDownProps<T>) {
     function createListItem(value: DropDownOption<T>) {
         return (
             <span
+                role="button"
+                tabIndex={0}
                 class={{
                     'dropdown__list__item': true,
                     'dropdown__list__item--selected': value.id === props.selected,
@@ -74,6 +76,14 @@ export default function DropDown<T>(props: DropDownProps<T>) {
                     store.isOpen = false;
                     context.refresh();
                     props.onChange(value.id);
+                }}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === 'Space') {
+                        e.preventDefault();
+                        store.isOpen = false;
+                        context.refresh();
+                        props.onChange(value.id);
+                    }
                 }}
             >
                 {value.content}
@@ -87,6 +97,8 @@ export default function DropDown<T>(props: DropDownProps<T>) {
         <span
             class={{
                 'dropdown': true,
+                role: 'button',
+                tabIndex: 0,
                 'dropdown--open': store.isOpen,
                 [props.class!]: Boolean(props.class),
             }}
@@ -102,6 +114,8 @@ export default function DropDown<T>(props: DropDownProps<T>) {
             </span>
             <span
                 class="dropdown__selected"
+                role="button"
+                tabIndex={0}
                 oncreate={saveSelectedNode}
                 onclick={onSelectedClick}
             >
