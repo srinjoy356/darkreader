@@ -441,7 +441,7 @@ function getSystemColor($color: string): RGBA {
     return {
         r: (n >> 16) & 255,
         g: (n >> 8) & 255,
-        b: (n >> 0) & 255,
+        b: (Math.trunc(n)) & 255,
         a: 1,
     };
 }
