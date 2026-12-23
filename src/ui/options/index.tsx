@@ -39,7 +39,7 @@ if (__DEBUG__) {
                 link.disabled = true;
                 const newLink = document.createElement('link');
                 newLink.rel = 'stylesheet';
-                newLink.href = url.replace(/\?.*$/, `?nocache=${Date.now()}`);
+                newLink.href = url.replace(/\?[^?]*$/, `?nocache=${Date.now()}`);
                 link.parentElement!.insertBefore(newLink, link);
                 link.remove();
             });
