@@ -570,12 +570,12 @@ async function linkLoading(link: HTMLLinkElement, loadingId: number) {
 
         const onError = () => {
             cleanUp();
-            reject(`Linkelement ${loadingId} couldn't be loaded. ${link.href}`);
+            reject(new Error(`Linkelement ${loadingId} couldn't be loaded. ${link.href}`));
         };
 
         rejectorsForLoadingLinks.set(loadingId, () => {
             cleanUp();
-            reject();
+            reject(new Error('Link loading rejected'));
         });
         link.addEventListener('load', onLoad, {passive: true});
         link.addEventListener('error', onError, {passive: true});
