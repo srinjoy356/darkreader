@@ -96,7 +96,7 @@ function Header(props: HeaderProps) {
                     data={data}
                     actions={actions}
                 />
-                <span
+                <button type="button"
                     class={{
                         'header__more-settings-button': true,
                         'header__more-settings-button--off': !isSiteEnabled,
@@ -105,11 +105,11 @@ function Header(props: HeaderProps) {
                 >
                     <SettingsIcon class="header__more-settings-button__icon" />
                     {siteToggleMessage}
-                </span>
+                </button>
             </div>
             <div class="header__control header__app-toggle">
                 <Toggle checked={data.isEnabled} labelOn={getLocalMessage('on')} labelOff={getLocalMessage('off')} onChange={toggleApp} />
-                <span
+                <button type="button"
                     class={{
                         'header__more-settings-button': true,
                         'header__more-settings-button--off': !data.isEnabled,
@@ -118,7 +118,7 @@ function Header(props: HeaderProps) {
                 >
                     <SettingsIcon class="header__more-settings-button__icon" />
                     {automationMessage}
-                </span>
+                </button>
                 <span
                     class={{
                         'header__app-toggle__time': true,
