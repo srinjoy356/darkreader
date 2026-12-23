@@ -120,7 +120,7 @@ async function loadImage(url: string): Promise<HTMLImageElement> {
     return new Promise<HTMLImageElement>((resolve, reject) => {
         const image = new Image();
         image.onload = () => resolve(image);
-        image.onerror = () => reject(`Unable to load image ${url}`);
+        image.onerror = () => reject(new Error(`Unable to load image ${url}`));
         if (++loadingImagesCount <= INCOMPLETE_DOC_LOADING_IMAGE_LIMIT || isReadyStateComplete()) {
             image.src = url;
         } else {
