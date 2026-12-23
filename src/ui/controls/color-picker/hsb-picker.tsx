@@ -204,6 +204,14 @@ export default function HSBPicker(props: HSBPickerProps) {
         <span class="hsb-picker">
             <span
                 class="hsb-picker__sb-container"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === 'Space') {
+                        e.preventDefault();
+                        onSBPointerDown(e);
+                    }
+                }}
                 onmousedown={onSBPointerDown}
                 onupdate={(el) => {
                     if (store.sbTouchStartHandler) {
@@ -218,6 +226,14 @@ export default function HSBPicker(props: HSBPickerProps) {
             </span>
             <span
                 class="hsb-picker__hue-container"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === 'Space') {
+                        e.preventDefault();
+                        onHuePointerDown(e);
+                    }
+                }}
                 onmousedown={onHuePointerDown}
                 onupdate={(el) => {
                     if (store.hueTouchStartHandler) {
