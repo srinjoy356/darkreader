@@ -11,7 +11,7 @@ export class PromiseBarrier<RESOLVUTION, REJECTION> {
             return Promise.resolve(this.resolution);
         }
         if (this.wasRejected) {
-            return Promise.reject(this.reason);
+            return Promise.reject(this.reason as Error);
         }
         return new Promise((resolve, reject) => {
             this.resolves.push(resolve);
