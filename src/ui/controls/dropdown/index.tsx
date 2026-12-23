@@ -64,7 +64,7 @@ export default function DropDown<T>(props: DropDownProps<T>) {
 
     function createListItem(value: DropDownOption<T>) {
         return (
-            <span
+            <button type="button"
                 class={{
                     'dropdown__list__item': true,
                     'dropdown__list__item--selected': value.id === props.selected,
@@ -77,7 +77,7 @@ export default function DropDown<T>(props: DropDownProps<T>) {
                 }}
             >
                 {value.content}
-            </span>
+            </button>
         );
     }
 
