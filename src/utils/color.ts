@@ -110,12 +110,19 @@ function toFixed(n: number, digits = 0): string {
     }
     const dot = fixed.indexOf('.');
     if (dot >= 0) {
-        const zerosMatch = fixed.match(/0+$/);
-        if (zerosMatch) {
-            if (zerosMatch.index === dot + 1) {
+        let trailingZerosCount = 0;
+        for (let i = fixed.length - 1; i > dot; i--) {
+            if (fixed[i] === '0') {
+                trailingZerosCount++;
+            } else {
+                break;
+            }
+        }
+        if (trailingZerosCount > 0) {
+            if (trailingZerosCount === fixed.length - dot - 1) {
                 return fixed.substring(0, dot);
             }
-            return fixed.substring(0, zerosMatch.index);
+            return fixed.substring(0, fixed.length - trailingZerosCount);
         }
     }
     return fixed;
