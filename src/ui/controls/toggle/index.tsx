@@ -32,18 +32,18 @@ export default function Toggle(props: ToggleProps) {
 
     return (
         <span class={cls}>
-            <span
-                class={clsOn}
+            <button
+                class={clsOn} aria-label="Toggle on"
                 onclick={onChange ? () => !checked && onChange(true) : undefined}
             >
                 {props.labelOn}
-            </span>
-            <span
-                class={clsOff}
+            </button>
+            <button
+                class={clsOff} aria-label="Toggle off"
                 onclick={onChange ? () => checked && onChange(false) : undefined}
             >
                 {props.labelOff}
-            </span>
+            </button>
         </span>
     );
 }
