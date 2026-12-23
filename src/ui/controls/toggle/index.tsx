@@ -34,13 +34,29 @@ export default function Toggle(props: ToggleProps) {
         <span class={cls}>
             <span
                 class={clsOn}
-                onclick={onChange ? () => !checked && onChange(true) : undefined}
+                role="button"
+                aria-checked={checked}
+                tabIndex={0}
+                onClick={onChange ? () => !checked && onChange(true) : undefined}
+                onKeyDown={(e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        onChange ? !checked && onChange(true) : undefined;
+                    }
+                }}
             >
                 {props.labelOn}
             </span>
             <span
                 class={clsOff}
-                onclick={onChange ? () => checked && onChange(false) : undefined}
+                role="button"
+                aria-checked={!checked}
+                tabIndex={0}
+                onClick={onChange ? () => checked && onChange(false) : undefined}
+                onKeyDown={(e) => {
+                    if (e.key === ' ' || e.key === 'Enter') {
+                        onChange ? checked && onChange(false) : undefined;
+                    }
+                }}
             >
                 {props.labelOff}
             </span>
