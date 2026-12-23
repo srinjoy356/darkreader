@@ -73,7 +73,7 @@ export async function readResponseAsDataURL(response: Response): Promise<string>
     const dataURL = await (new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onloadend = () => resolve(reader.result as string);
-        reader.onerror = () => reject(reader.error);
+        reader.onerror = () => reject(reader.error instanceof Error ? reader.error : new Error(String(reader.error)));
         reader.readAsDataURL(blob);
     }));
     return dataURL;
